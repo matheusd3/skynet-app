@@ -1,0 +1,149 @@
+/* Skynet TV (TCL / T-Browser). Tela fixa 1280x720, comandada por ponteiro (setas mexem o ponteiro, OK clica). */
+:root { --bg:#05070D; --red:#E0102A; --txt:#C8CCD6; --muted:#7A8194; --panel:#0E1424; --line:#2A3452; --hi:#1C2742; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { width:1280px; height:720px; overflow:hidden; background:var(--bg); color:var(--txt);
+  font-family:Arial, Helvetica, sans-serif; font-size:20px; }
+#app { position:relative; width:1280px; height:720px; overflow:hidden; background:var(--bg); }
+#top { position:absolute; left:0; top:0; width:1280px; height:64px; border-top:4px solid var(--red); z-index:5; }
+#brand { position:absolute; left:32px; top:12px; color:var(--red); font-size:30px; font-weight:bold; letter-spacing:2px; }
+#header { position:absolute; left:220px; top:20px; width:700px; font-size:20px; color:var(--txt); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#clock { position:absolute; right:32px; top:20px; font-size:20px; color:var(--txt); }
+#screens { position:absolute; left:0; top:64px; width:1280px; height:656px; }
+.screen { position:absolute; left:0; top:0; width:1280px; height:656px; display:none; }
+.screen.on { display:block; }
+.hidden { display:none !important; }
+img:not([src]) { visibility:hidden; }
+.muted { color:var(--muted); }
+.red { color:var(--red); }
+
+/* Elementos clicaveis: acendem com o ponteiro (hover) ou com as setas do teclado (.focus) */
+.fx { cursor:pointer; border:3px solid transparent; }
+.fx:hover, .fx.focus { border-color:#fff; background-color:var(--red) !important; color:#fff !important; }
+.fx:hover .muted, .fx.focus .muted { color:#fff; }
+.btn { display:inline-block; min-width:150px; height:58px; line-height:52px; padding:0 22px; margin:0 12px 12px 0; text-align:center;
+  background:var(--hi); color:#fff; font-size:21px; font-weight:bold; border-radius:6px; white-space:nowrap; }
+.btn.small { min-width:90px; height:50px; line-height:44px; font-size:19px; }
+
+/* Login */
+#scr-login .box { position:absolute; left:80px; top:40px; width:760px; }
+#scr-login h2 { font-size:26px; margin-bottom:22px; color:#fff; }
+.field { margin-bottom:18px; }
+.field label { display:block; font-size:18px; color:var(--muted); margin-bottom:6px; }
+.field input { width:720px; height:56px; font-size:24px; padding:0 14px; background:#fff; color:#000; border:3px solid var(--line); border-radius:6px; }
+.field input:focus, .field input:hover { border-color:var(--red); }
+#loginMsg { color:var(--red); min-height:56px; font-size:20px; margin:6px 0 12px; width:1100px; }
+#scr-login .tip { position:absolute; left:80px; top:600px; font-size:16px; color:var(--muted); }
+#scr-login .logo { position:absolute; right:110px; top:110px; width:260px; height:260px; }
+
+/* Abertura */
+#scr-splash img.logo { position:absolute; left:520px; top:120px; width:240px; height:240px; }
+.spin { width:48px; height:48px; background:url(../img/spinner.png) center/contain no-repeat; animation:girar 1s linear infinite; }
+#scr-splash .spin { position:absolute; left:616px; top:400px; }
+#splashMsg { position:absolute; left:0; top:470px; width:1280px; text-align:center; font-size:20px; color:var(--muted); }
+@keyframes girar { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+
+/* Inicio */
+#homeBlocks { position:absolute; left:40px; top:24px; width:1200px; height:330px; }
+.blk { position:absolute; background:var(--panel); border-radius:10px; color:#fff; font-weight:bold; text-align:center; }
+.blk.big { width:380px; height:200px; font-size:30px; padding-top:78px; }
+.blk.sm { width:283px; height:104px; font-size:22px; padding-top:36px; top:216px; }
+.blk .ic { display:block; font-size:16px; color:var(--muted); font-weight:normal; margin-top:8px; }
+#homeCont { position:absolute; left:40px; top:378px; width:1200px; height:260px; }
+#homeCont h3, .rowTitle { font-size:20px; color:var(--txt); margin-bottom:10px; }
+.strip { position:relative; height:220px; white-space:nowrap; overflow:hidden; }
+.card { display:inline-block; vertical-align:top; position:relative; width:180px; height:216px; margin-right:12px; background:var(--panel); border-radius:6px; overflow:hidden; white-space:normal; }
+.card img { width:100%; height:140px; object-fit:cover; background:#000; display:block; }
+.card .t { font-size:15px; padding:4px 6px 0; height:38px; overflow:hidden; color:#fff; }
+.card .s { font-size:13px; padding:0 6px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bar { position:absolute; left:0; bottom:0; height:6px; background:var(--red); }
+.barbg { position:absolute; left:0; bottom:0; width:100%; height:6px; background:rgba(0,0,0,.6); }
+.pager { display:inline-block; vertical-align:top; width:70px; height:216px; line-height:210px; text-align:center; font-size:34px; background:var(--hi); border-radius:6px; color:#fff; margin-right:12px; }
+
+/* Listas paginadas */
+.plist { position:absolute; }
+.plist .pgBtn { height:44px; line-height:38px; text-align:center; font-size:24px; background:var(--hi); color:#fff; border-radius:6px; }
+.plist .pgBtn.off { visibility:hidden; }
+.plist .rows { position:relative; }
+.row { position:relative; height:54px; line-height:48px; padding:0 14px; margin:4px 0; background:var(--panel); border-radius:6px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:20px; color:var(--txt); }
+.row.sel { background:var(--line); color:#fff; }
+.row .num { display:inline-block; width:58px; color:var(--muted); }
+.row img.ico { width:44px; height:36px; object-fit:contain; vertical-align:middle; margin-right:10px; }
+.row .tag { float:right; font-size:15px; color:var(--muted); margin-left:8px; }
+.pgInfo { position:absolute; font-size:15px; color:var(--muted); }
+
+/* Grade de capas (filmes/series) */
+.grid .cell { position:absolute; width:168px; height:268px; background:var(--panel); border-radius:6px; overflow:hidden; }
+.grid .cell img { width:100%; height:216px; object-fit:cover; background:#000; display:block; }
+.grid .cell .t { font-size:14px; padding:3px 6px; height:46px; overflow:hidden; color:#fff; }
+
+/* Barra de ferramentas das telas de lista */
+.tools { position:absolute; left:40px; top:12px; width:1200px; height:60px; }
+.tools .btn { margin-right:10px; }
+.tools .title { display:inline-block; font-size:24px; color:#fff; font-weight:bold; vertical-align:top; line-height:58px; margin-right:24px; }
+
+/* Ao vivo: painel da previa */
+#livePanel { position:absolute; left:820px; top:84px; width:440px; height:560px; }
+#livePrevBox { width:440px; height:248px; background:#000; border-radius:6px; }
+#liveName { font-size:22px; color:#fff; font-weight:bold; margin-top:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#liveEpg { font-size:17px; color:var(--txt); margin-top:6px; height:120px; overflow:hidden; line-height:24px; }
+#liveEpg b { color:#fff; }
+#livePanel .btns { margin-top:8px; }
+
+/* Video unico: muda de lugar (previa / tela cheia) sem recarregar */
+#vid { position:absolute; left:-2000px; top:0; width:440px; height:248px; background:#000; z-index:2; }
+#vidStatus { position:absolute; z-index:3; display:none; color:#fff; font-size:20px; text-align:center; background:rgba(0,0,0,.55); padding:8px 14px; border-radius:6px; }
+#vidBadge { position:absolute; z-index:3; display:none; color:#fff; font-size:14px; font-weight:bold; background:rgba(0,0,0,.7); padding:3px 8px; border-radius:4px; }
+#vidBadge.k4 { background:var(--red); }
+body.full #vid { left:0 !important; top:0 !important; width:1280px !important; height:720px !important; z-index:20; }
+body.full #vidStatus { z-index:21; }
+body.full #vidBadge { z-index:21; }
+body.full #top { display:none; }
+
+/* Faixa da tela cheia */
+.osd { position:absolute; left:0; bottom:0; width:1280px; z-index:22; background:rgba(5,7,13,.92); padding:16px 40px 6px; display:none; }
+.osd.on { display:block; }
+.osd .l1 { font-size:24px; color:#fff; font-weight:bold; margin-bottom:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.osd .l2 { font-size:19px; margin-bottom:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.osd .l2 .lab { display:inline-block; width:120px; font-weight:bold; font-size:15px; color:#fff; background:var(--red); text-align:center; border-radius:4px; margin-right:10px; }
+.osd .l2 .lab.nx { background:var(--line); }
+.osd .btns { margin-top:10px; }
+.seek { position:relative; height:16px; background:var(--line); border-radius:8px; margin:6px 0 8px; cursor:pointer; }
+.seek .fill { position:absolute; left:0; top:0; height:16px; background:var(--red); border-radius:8px; }
+.osd .time { font-size:18px; color:var(--txt); }
+.fullLayer { position:absolute; left:0; top:0; width:1280px; height:720px; z-index:21; display:none; }
+body.full .fullLayer.on { display:block; }
+
+/* Filme */
+#movCover { position:absolute; left:40px; top:24px; width:300px; height:450px; object-fit:cover; background:#000; border-radius:6px; }
+#movBarBg { position:absolute; left:40px; top:466px; width:300px; height:8px; background:rgba(0,0,0,.6); }
+#movBar { position:absolute; left:40px; top:466px; height:8px; background:var(--red); }
+#movInfo { position:absolute; left:380px; top:20px; width:860px; height:620px; }
+#movTitle { font-size:32px; color:#fff; font-weight:bold; max-height:80px; overflow:hidden; }
+#movFacts { font-size:18px; color:var(--muted); margin:8px 0; }
+#movState { font-size:18px; color:var(--txt); font-weight:bold; min-height:24px; }
+#movBtns { margin:16px 0 8px; }
+#movPlot { font-size:18px; line-height:26px; height:180px; overflow:hidden; }
+#movCredits { font-size:16px; color:var(--muted); margin-top:10px; line-height:22px; height:66px; overflow:hidden; white-space:pre-line; }
+
+/* Serie */
+#serCover { position:absolute; left:40px; top:24px; width:220px; height:330px; object-fit:cover; background:#000; border-radius:6px; }
+#serPlot { position:absolute; left:40px; top:366px; width:220px; height:270px; font-size:15px; line-height:20px; overflow:hidden; color:var(--muted); }
+#serTitle { position:absolute; left:290px; top:16px; width:950px; font-size:28px; color:#fff; font-weight:bold; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#serSeasons { position:absolute; left:290px; top:62px; width:950px; height:62px; white-space:nowrap; overflow:hidden; }
+#serSeasons .btn { min-width:70px; }
+#serSeasons .btn.sel { background:var(--line); outline:3px solid var(--red); }
+#serEpPlot { position:absolute; left:290px; top:580px; width:950px; height:60px; font-size:15px; line-height:20px; color:var(--muted); overflow:hidden; }
+
+/* Janela (pergunta) */
+#modal { position:absolute; left:0; top:0; width:1280px; height:720px; background:rgba(0,0,0,.7); z-index:40; display:none; }
+#modal.on { display:block; }
+#modal .box { position:absolute; left:290px; top:200px; width:700px; background:var(--panel); border:2px solid var(--line); border-radius:10px; padding:28px; }
+#modal .msg { font-size:24px; color:#fff; margin-bottom:22px; line-height:32px; white-space:pre-line; }
+#toast { position:absolute; left:340px; top:600px; width:600px; text-align:center; font-size:20px; color:#fff; background:rgba(224,16,42,.95); padding:12px; border-radius:8px; z-index:45; display:none; }
+
+/* Conta / Favoritos */
+#accInfo { position:absolute; left:80px; top:40px; width:1100px; font-size:22px; line-height:40px; }
+#accInfo b { display:inline-block; width:260px; color:var(--muted); font-weight:normal; }
+#accBtns { position:absolute; left:80px; top:420px; }
+.empty { position:absolute; font-size:22px; color:var(--muted); }
